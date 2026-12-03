@@ -33,6 +33,17 @@ class Player
     {
         return defeatedEnemies;
     }
+    public string UserName
+    {
+        set
+        {
+            _userName = value;
+        }
+        get
+        {
+            return _userName;
+        }
+    }
 
     public void IncreseDefeatedEnemies()
     {

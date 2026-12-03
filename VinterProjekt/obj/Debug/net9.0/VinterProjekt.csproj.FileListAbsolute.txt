@@ -1,0 +1,15 @@
+C:\Users\viktor.lindhardsen\Documents\.Programering 2\VinterProjekt\VinterProjekt\bin\Debug\net9.0\VinterProjekt.exe
+C:\Users\viktor.lindhardsen\Documents\.Programering 2\VinterProjekt\VinterProjekt\bin\Debug\net9.0\VinterProjekt.deps.json
+C:\Users\viktor.lindhardsen\Documents\.Programering 2\VinterProjekt\VinterProjekt\bin\Debug\net9.0\VinterProjekt.runtimeconfig.json
+C:\Users\viktor.lindhardsen\Documents\.Programering 2\VinterProjekt\VinterProjekt\bin\Debug\net9.0\VinterProjekt.dll
+C:\Users\viktor.lindhardsen\Documents\.Programering 2\VinterProjekt\VinterProjekt\bin\Debug\net9.0\VinterProjekt.pdb
+C:\Users\viktor.lindhardsen\Documents\.Programering 2\VinterProjekt\VinterProjekt\obj\Debug\net9.0\VinterProjekt.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\viktor.lindhardsen\Documents\.Programering 2\VinterProjekt\VinterProjekt\obj\Debug\net9.0\VinterProjekt.AssemblyInfoInputs.cache
+C:\Users\viktor.lindhardsen\Documents\.Programering 2\VinterProjekt\VinterProjekt\obj\Debug\net9.0\VinterProjekt.AssemblyInfo.cs
+C:\Users\viktor.lindhardsen\Documents\.Programering 2\VinterProjekt\VinterProjekt\obj\Debug\net9.0\VinterProjekt.csproj.CoreCompileInputs.cache
+C:\Users\viktor.lindhardsen\Documents\.Programering 2\VinterProjekt\VinterProjekt\obj\Debug\net9.0\VinterProjekt.sourcelink.json
+C:\Users\viktor.lindhardsen\Documents\.Programering 2\VinterProjekt\VinterProjekt\obj\Debug\net9.0\VinterProjekt.dll
+C:\Users\viktor.lindhardsen\Documents\.Programering 2\VinterProjekt\VinterProjekt\obj\Debug\net9.0\refint\VinterProjekt.dll
+C:\Users\viktor.lindhardsen\Documents\.Programering 2\VinterProjekt\VinterProjekt\obj\Debug\net9.0\VinterProjekt.pdb
+C:\Users\viktor.lindhardsen\Documents\.Programering 2\VinterProjekt\VinterProjekt\obj\Debug\net9.0\VinterProjekt.genruntimeconfig.cache
+C:\Users\viktor.lindhardsen\Documents\.Programering 2\VinterProjekt\VinterProjekt\obj\Debug\net9.0\ref\VinterProjekt.dll

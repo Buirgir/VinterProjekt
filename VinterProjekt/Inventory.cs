@@ -1,7 +1,9 @@
+using System.ComponentModel;
+
 class Inventory
 {
-    List<Item> items;
-    List<Item> equippedItems;
+    List<Item> items = [];
+    List<Item> equippedItems = [];
 
     public void PrintItems()
     {
@@ -14,14 +16,21 @@ class Inventory
     public void PrintEquippedItems()
     {
         Console.WriteLine("Equipped items:");
-        for (int i = 0; i < items.Count; i++)
+        for (int i = 0; i < equippedItems.Count; i++)
         {
             Console.WriteLine($"{i}.{equippedItems[i].Name}");
         }
     }
-    public void equipItem(int slot)
+
+    public void equipItem(int slotNumber)
     {
-        Item chosenItem = items[slot];
+        Item chosenItem = items[slotNumber];
+        equipItem(chosenItem);
+    }
+
+    public void equipItem(Item chosenItem)
+    {
+
         if(chosenItem is Weapon)
         {
             for (int i = 0; i < equippedItems.Count; i++)
@@ -30,7 +39,6 @@ class Inventory
                 {
                     items.Add(equippedItems[i]);
                     equippedItems.RemoveAt(i);
-                    equippedItems.Add(chosenItem);
                 }
             }
         }
@@ -42,10 +50,11 @@ class Inventory
                 {
                     items.Add(equippedItems[i]);
                     equippedItems.RemoveAt(i);
-                    equippedItems.Add(chosenItem);
                 }
             }
         }
+        //Måste fixa så saker equippas även om att man inte har något equippat innan.
+        equippedItems.Add(chosenItem);
     }
     public void PrintItemStats(int slot)
     {
@@ -83,5 +92,22 @@ class Inventory
                 }
             }
         }
+    }
+    public void starterInventory()
+    {
+        Weapon starterWeapon = new();
+        starterWeapon.BaseDamage = 3;
+        starterWeapon.RarityMultiplier = 1;
+        starterWeapon.Element = "Normal";
+        starterWeapon.Name = "Broken Sword";
+
+        Armour starterArmour = new();
+        starterArmour.Name = "Broken Armour";
+        starterArmour.Defence = 1;
+        starterArmour.ManaBoost = 0;
+        starterArmour.AttackBoost = 0;
+
+        equipItem(starterWeapon);
+        equipItem(starterArmour);
     }
 }

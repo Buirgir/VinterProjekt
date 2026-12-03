@@ -3,8 +3,8 @@ using System.Linq.Expressions;
 class Item
 {
     protected string _name = "Null";
-    protected string rarity = "Null";
-    protected float rarityMulti = 1;
+    protected string _rarity = "Null";
+    protected float _rarityMulti = 1;
 
     public string Name
     {
@@ -12,34 +12,60 @@ class Item
         {
             return _name;
         }
+        set
+        {
+            _name = value;
+        }
+    }
+    public string Rarity
+    {
+        get
+        {
+            return _rarity;
+        }
+        set
+        {
+            _rarity = value;
+        }
+    }
+    public float RarityMultiplier
+    {
+        get
+        {
+            return _rarityMulti;
+        }
+        set
+        {
+            _rarityMulti = value;
+        }
     }
     public void RarityGen()
     {
         int rarityInt = Random.Shared.Next(1, 100);
         if(rarityInt <= 60)
         {
-            rarity = "Common";
-            rarityMulti = 1;
+            _rarity = "Common";
+            _rarityMulti = 1;
         }
         else if(rarityInt >60 && rarityInt <= 80)
         {
-            rarity = "Rare";
-            rarityMulti = 1.2f;
+            _rarity = "Rare";
+            _rarityMulti = 1.2f;
         }
         else if(rarityInt > 80 && rarityInt <= 95)
         {
-            rarity = "Epic";
-            rarityMulti = 1.5f;
+            _rarity = "Epic";
+            _rarityMulti = 1.5f;
         }
         else if(rarityInt > 95)
         {
-            rarity = "Epic";
-            rarityMulti = 3;
+            _rarity = "Epic";
+            _rarityMulti = 3;
         }
         else
         {
-            rarity = "Common";
-            rarityMulti = 1;
+            _rarity = "Common";
+            _rarityMulti = 1;
         }
     }
 }
@@ -55,6 +81,10 @@ class Weapon : Item
         {
             return _baseDamage;
         }
+        set
+        {
+            _baseDamage = value;
+        }
     }
     public string Element
     {
@@ -62,16 +92,21 @@ class Weapon : Item
         {
             return _element;
         }
+        set
+        {
+            _element = value;
+        }
     }
 
     public void generateWeapon()
     {
+        //Chooses a name and element for the weapon, sets it and also gets a rarity and multi to make the final damage.
         string[] possibleNames = ["Axe", "Sword", "Greatsword", "Greataxe", "Gun", "Rifle"];
         string[] possibleElements = ["Electric", "Flaming", "Frozen", "Normal", "Earth"];
         _element = possibleElements[Random.Shared.Next(possibleElements.Length)];
         RarityGen();
-        _name = rarity + _element + possibleNames[Random.Shared.Next(possibleNames.Length)];
-        _baseDamage = Convert.ToInt32(Random.Shared.Next(5, 20) * rarityMulti);
+        _name = _rarity + _element + possibleNames[Random.Shared.Next(possibleNames.Length)];
+        _baseDamage = Convert.ToInt32(Random.Shared.Next(5, 20) * _rarityMulti);
     }    
 }
 
@@ -87,6 +122,10 @@ class Armour : Item
         {
             return _defence;
         }
+        set
+        {
+            _defence = value;
+        }
     }
     public int AttackBoost
     {
@@ -94,12 +133,20 @@ class Armour : Item
         {
             return _attackboost;
         }
+        set
+        {
+            _attackboost = value;
+        }
     }
     public int ManaBoost
     {
         get
         {
             return _manaBoost;
+        }
+        set
+        {
+            _manaBoost = value;
         }
     }
 
@@ -109,10 +156,10 @@ class Armour : Item
         string[] possibleElements = ["Electric", "Flaming", "Frozen", "Normal", "Earth"];
         RarityGen();
 
-        _name = rarity + possibleNames[Random.Shared.Next(possibleNames.Length)];
-        _defence = Convert.ToInt32(Random.Shared.Next(7) * rarityMulti);
-        _attackboost = Convert.ToInt32(Random.Shared.Next(5) * rarityMulti);
-        _manaBoost = Convert.ToInt32(Random.Shared.Next(80) * rarityMulti);
+        _name = _rarity + possibleNames[Random.Shared.Next(possibleNames.Length)];
+        _defence = Convert.ToInt32(Random.Shared.Next(7) * _rarityMulti);
+        _attackboost = Convert.ToInt32(Random.Shared.Next(5) * _rarityMulti);
+        _manaBoost = Convert.ToInt32(Random.Shared.Next(80) * _rarityMulti);
 
     }    
 }
