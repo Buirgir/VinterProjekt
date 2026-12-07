@@ -37,6 +37,11 @@ class Player
     {
         set
         {
+            while(value == null || value == "")
+            {
+                Console.WriteLine("Invalid name, please choose another one");
+                value = Console.ReadLine();
+            }
             _userName = value;
         }
         get
@@ -45,11 +50,11 @@ class Player
         }
     }
 
-    public void IncreseDefeatedEnemies()
+    public void IncreaseDefeatedEnemies()
     {
         defeatedEnemies++;
     }
-    public void RoundStart()
+    public void SetHpMax()
     {
         Mp = maxMp;
         Hp = maxHp;

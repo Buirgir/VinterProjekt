@@ -7,6 +7,7 @@ class Inventory
 
     public void PrintItems()
     {
+        //prints all items inside inventory
         Console.WriteLine("Inventory:");
         for (int i = 0; i < items.Count; i++)
         {
@@ -15,6 +16,7 @@ class Inventory
     }
     public void PrintEquippedItems()
     {
+        //prints all equipped items
         Console.WriteLine("Equipped items:");
         for (int i = 0; i < equippedItems.Count; i++)
         {
@@ -24,13 +26,14 @@ class Inventory
 
     public void equipItem(int slotNumber)
     {
+        //Translates inventory slot to item and runs through other equip function
         Item chosenItem = items[slotNumber];
         equipItem(chosenItem);
     }
 
     public void equipItem(Item chosenItem)
     {
-
+        //Checks if a weapon is equipped and removes it if it is before replacing it with the new one
         if(chosenItem is Weapon)
         {
             for (int i = 0; i < equippedItems.Count; i++)
@@ -39,9 +42,11 @@ class Inventory
                 {
                     items.Add(equippedItems[i]);
                     equippedItems.RemoveAt(i);
+                    Console.WriteLine($"You unequipped {equippedItems[i].Name} and equipped {chosenItem.Name}");
                 }
             }
         }
+        //Checks if armour is equipped and removes it if it is before replacing it with the new one
         else if(chosenItem is Armour)
         {
             for (int i = 0; i < equippedItems.Count; i++)
@@ -50,12 +55,14 @@ class Inventory
                 {
                     items.Add(equippedItems[i]);
                     equippedItems.RemoveAt(i);
+                    Console.WriteLine($"You unequipped {equippedItems[i].Name} and equipped {chosenItem.Name}");
                 }
             }
         }
-        //Måste fixa så saker equippas även om att man inte har något equippat innan.
+        //Equips the new item (chosenitem)
         equippedItems.Add(chosenItem);
     }
+    //Function to tell player what stats a weapon has
     public void PrintItemStats(int slot)
     {
         if(items[slot] is Weapon w)
