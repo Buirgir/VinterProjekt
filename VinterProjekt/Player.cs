@@ -7,7 +7,7 @@ class Player
     int maxMp = 100;
     int defeatedEnemies;
 
-    public int Hp
+    public int Hp //Edit hp value and make sure its not below 0
     {
         get
         {
@@ -18,7 +18,7 @@ class Player
             _hp = Math.Clamp(value, 0, maxHp);
         }
     }
-    public int Mp
+    public int Mp //Edit mp value and makes sure its not below 0
     {
         get
         {
@@ -29,11 +29,11 @@ class Player
             _mp = Math.Clamp(value, 0, maxMp);
         }
     }
-    public int getDefeatedEnemies()
+    public int getDefeatedEnemies() //Gives defeated enemy count
     {
         return defeatedEnemies;
     }
-    public string UserName
+    public string UserName //Basic function to set username to desired name and check so name is not empty
     {
         set
         {
@@ -50,11 +50,11 @@ class Player
         }
     }
 
-    public void IncreaseDefeatedEnemies()
+    public void IncreaseDefeatedEnemies() //adds to killcount which effects stat scaling
     {
         defeatedEnemies++;
     }
-    public void SetHpMax()
+    public void SetHpMax() //sets hp to max ammount
     {
         Mp = maxMp;
         Hp = maxHp;

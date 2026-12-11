@@ -6,7 +6,7 @@ class Item
     protected string _rarity = "Null";
     protected float _rarityMulti = 1;
 
-    public string Name
+    public string Name //Edits item name
     {
         get
         {
@@ -17,7 +17,7 @@ class Item
             _name = value;
         }
     }
-    public string Rarity
+    public string Rarity //Edits item rarity
     {
         get
         {
@@ -28,7 +28,7 @@ class Item
             _rarity = value;
         }
     }
-    public float RarityMultiplier
+    public float RarityMultiplier //Edits item multiplier
     {
         get
         {
@@ -39,7 +39,7 @@ class Item
             _rarityMulti = value;
         }
     }
-    public void RarityGen()
+    public void RarityGen() //Generates a random rarity for a item and sets its ascosciated multiplier
     {
         int rarityInt = Random.Shared.Next(1, 100);
         if(rarityInt <= 60)
@@ -70,12 +70,12 @@ class Item
     }
 }
 
-class Weapon : Item
+class Weapon : Item 
 {
     int _baseDamage;
     string _element;
 
-    public int BaseDamage
+    public int BaseDamage //Edits basedamage
     {
         get
         {
@@ -86,7 +86,7 @@ class Weapon : Item
             _baseDamage = value;
         }
     }
-    public string Element
+    public string Element //Edits element
     {
         get
         {
@@ -98,14 +98,14 @@ class Weapon : Item
         }
     }
 
-    public void generateWeapon()
+    public void generateWeapon() //Generates a weapon name, element and its ascosciated rarity and stats
     {
         //Chooses a name and element for the weapon, sets it and also gets a rarity and multi to make the final damage.
         string[] possibleNames = ["Axe", "Sword", "Greatsword", "Greataxe", "Gun", "Rifle"];
         string[] possibleElements = ["Electric", "Flaming", "Frozen", "Normal", "Earth"];
         _element = possibleElements[Random.Shared.Next(possibleElements.Length)];
         RarityGen();
-        _name = _rarity + _element + possibleNames[Random.Shared.Next(possibleNames.Length)];
+        _name = $"{_rarity} {_element} {possibleNames[Random.Shared.Next(possibleNames.Length)]}";
         _baseDamage = Convert.ToInt32(Random.Shared.Next(5, 20) * _rarityMulti);
     }    
 }
@@ -116,7 +116,7 @@ class Armour : Item
     int _attackboost;
     int _manaBoost;
 
-    public int Defence
+    public int Defence //Sets defence
     {
         get
         {
@@ -127,7 +127,7 @@ class Armour : Item
             _defence = value;
         }
     }
-    public int AttackBoost
+    public int AttackBoost //Sets AttackBoost(Extra damage on top of default applying to weapon)
     {
         get
         {
@@ -138,7 +138,7 @@ class Armour : Item
             _attackboost = value;
         }
     }
-    public int ManaBoost
+    public int ManaBoost //Sets mana boost(Extra mana which player can use on top of normal ammount)
     {
         get
         {
@@ -150,10 +150,9 @@ class Armour : Item
         }
     }
 
-    public void generateArmour()
+    public void generateArmour() //Function which generates armour name, rarity and its various stats
     {
         string[] possibleNames = ["Warrior's chestplate", "Iron chestplate", "Mage's robe"];
-        string[] possibleElements = ["Electric", "Flaming", "Frozen", "Normal", "Earth"];
         RarityGen();
 
         _name = _rarity + possibleNames[Random.Shared.Next(possibleNames.Length)];
