@@ -5,10 +5,7 @@ Console.WriteLine("Welcome to WINTER ADVENTURE");
 Player mainCharacter = new();
 Inventory playerInventory = new();
 playerInventory.starterInventory();
-Weapon w = new();
-w.generateWeapon();
-playerInventory.PrintItemStats(w, false);
-Console.ReadLine();
+
 
 Console.WriteLine("What do you wish to name your character");
 mainCharacter.UserName = Console.ReadLine();

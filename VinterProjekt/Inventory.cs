@@ -139,6 +139,8 @@ class Inventory
         }
         return c;
     }
+    
+    
     public void starterInventory() //Generates items in inventory which player starts with
     {
         Weapon starterWeapon = new();
